@@ -1,0 +1,21 @@
+{
+  "name": "MediPilot — Healthcare, Pharmacy & Emergency Care",
+  "short_name": "MediPilot",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#052236",
+  "theme_color": "#0E7C7B",
+  "description": "Doctor booking, pharmacist-gated Rx delivery, One-Tap SOS, Medical ID & AI triage.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/medipilot-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
