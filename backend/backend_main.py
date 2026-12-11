@@ -36,12 +36,20 @@ app = FastAPI(
     description="Healthcare appointments, pharmacist-gated medicine delivery, ambulance dispatch, and AI concierge.",
 )
 
-_frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").strip()
-_allowed_origins = [o for o in {_frontend_origin, "http://localhost:5173", "http://127.0.0.1:5173"} if o]
+_raw_origins = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+_allowed_origins = sorted(
+    {
+        *(o.strip().rstrip("/") for o in _raw_origins.split(",") if o.strip()),
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    }
+)
+_origin_regex = os.getenv("FRONTEND_ORIGIN_REGEX", "").strip() or None
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed_origins,
+    allow_origin_regex=_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -318,6 +326,9 @@ def get_pending_prescriptions(
     pharmacist: AuthenticatedUser = Depends(_require_pharmacist),
 ) -> dict[str, Any]:
     base_url = str(request.base_url).rstrip("/")
+    forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip()
+    if forwarded_proto in ("http", "https") and "://" in base_url:
+        base_url = f"{forwarded_proto}://{base_url.split('://', 1)[1]}"
     return {"prescriptions": db.list_pending_prescriptions(api_base_url=base_url)}
 
 
