@@ -2,6 +2,8 @@
 
 **MediPilot** is a full-stack healthcare web application integrating **doctor appointment booking**, **pharmacist-gated medicine home delivery**, **emergency ambulance routing**, a persistent **112 emergency helpline**, and an **autonomous AI concierge** powered by Anthropic Claude tool calling, prompt caching, Server-Sent Events (SSE) streaming, and the Model Context Protocol (MCP).
 
+![Uploading image.png…]()
+
 ---
 
 ## Key Engineering Highlights (Portfolio / CV Summary)
